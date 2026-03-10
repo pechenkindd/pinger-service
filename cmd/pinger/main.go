@@ -1,0 +1,5 @@
+package pinger
+
+func main() {
+
+}

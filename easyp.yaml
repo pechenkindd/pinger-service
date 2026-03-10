@@ -1,0 +1,25 @@
+# EasyP configuration file.
+# Documentation: https://easyp.tech/docs/guide/introduction/what-is
+
+generate:
+  inputs:
+    - git_repo:
+        url: "github.com/pechenkindd/pinger-contract@v0.0.1"
+        sub_directory: "diskscanner/v1"
+  
+  plugins:
+    - name: go
+      out: ./internal/grpc/gen/go
+      opts:
+        paths: source_relative
+    
+    - name: go-grpc
+      out: ./internal/grpc/gen/go
+      opts:
+        paths: source_relative
+
+  managed:
+    enabled: true
+    override:
+      - file_option: go_package_prefix
+        value: github.com/pechenkindd/pinger-service/internal/grpc/gen/go
