@@ -4,22 +4,28 @@
 generate:
   inputs:
     - git_repo:
-        url: "github.com/pechenkindd/pinger-contract@v0.0.1"
-        sub_directory: "diskscanner/v1"
+        url: "github.com/pechenkindd/pinger-contract@v0.0.2"
+        sub_directory: "pinger/v1"
   
   plugins:
     - name: go
-      out: ./internal/grpc/gen/go
+      out: ./internal/grpc/gen
       opts:
         paths: source_relative
+      # with_imports: true
     
     - name: go-grpc
-      out: ./internal/grpc/gen/go
+      out: ./internal/grpc/gen
       opts:
         paths: source_relative
 
   managed:
     enabled: true
     override:
-      - file_option: go_package_prefix
-        value: github.com/pechenkindd/pinger-service/internal/grpc/gen/go
+      - file_option: go_package
+        value: github.com/pechenkindd/pinger-service/internal/grpc/gen/pinger/v1
+        module: github.com/pechenkindd/pinger-contract
+
+      # - file_option: go_package_prefix
+      #   value: github.com/pechenkindd
+      #   module: github.com/pechenkindd/pinger-contract
