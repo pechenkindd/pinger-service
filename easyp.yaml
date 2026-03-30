@@ -4,7 +4,7 @@
 generate:
   inputs:
     - git_repo:
-        url: "github.com/pechenkindd/pinger-contract@v0.0.2"
+        url: "github.com/pechenkindd/pinger-contract@v0.0.3"
         sub_directory: "pinger/v1"
   
   plugins:
@@ -19,12 +19,21 @@ generate:
       opts:
         paths: source_relative
 
+    - name: grpc-gateway
+      out: ./internal/grpc/gen
+      opts:
+        paths: source_relative
+
   managed:
     enabled: true
     override:
-      - file_option: go_package
+      - file_option: go_package_prefix
         value: github.com/pechenkindd/pinger-service/internal/grpc/gen/pinger/v1
-        module: github.com/pechenkindd/pinger-contract
+        package: pinger.v1
+
+      # - file_option: go_package
+      #   value: github.com/pechenkindd/pinger-service/internal/grpc/gen/pinger/v1
+      #   module: github.com/bufbuild/protovalidate
 
       # - file_option: go_package_prefix
       #   value: github.com/pechenkindd
